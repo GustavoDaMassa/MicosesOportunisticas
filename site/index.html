@@ -1,0 +1,1196 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fungos Oportunistas: O Sistema Sob Ataque</title>
+  <style>
+    :root {
+      --bg: #0d1117;
+      --bg2: #161b22;
+      --bg3: #21262d;
+      --border: #30363d;
+      --green: #39d353;
+      --green-dim: #1a4731;
+      --green-glow: rgba(57, 211, 83, 0.15);
+      --text: #e6edf3;
+      --text-dim: #8b949e;
+      --red: #f85149;
+      --yellow: #d29922;
+      --blue: #58a6ff;
+      --purple: #bc8cff;
+      --orange: #ffa657;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* NAV */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(13, 17, 23, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 56px;
+    }
+
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 600;
+      font-size: 15px;
+      color: var(--green);
+    }
+
+    .nav-brand .icon { font-size: 20px; }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 1.5rem;
+    }
+
+    nav ul li a {
+      color: var(--text-dim);
+      text-decoration: none;
+      font-size: 14px;
+      transition: color 0.2s;
+    }
+
+    nav ul li a:hover { color: var(--text); }
+
+    /* HERO */
+    .hero {
+      padding: 5rem 2rem 4rem;
+      max-width: 900px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--green-dim);
+      border: 1px solid var(--green);
+      color: var(--green);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 4px 14px;
+      border-radius: 20px;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      font-weight: 700;
+      line-height: 1.2;
+      margin-bottom: 1.2rem;
+      background: linear-gradient(135deg, var(--text) 40%, var(--green) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero p {
+      font-size: 1.1rem;
+      color: var(--text-dim);
+      max-width: 650px;
+      margin: 0 auto 2.5rem;
+    }
+
+    .hero-stats {
+      display: flex;
+      justify-content: center;
+      gap: 2.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 3rem;
+    }
+
+    .stat-item {
+      text-align: center;
+    }
+
+    .stat-item .num {
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--green);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .stat-item .lbl {
+      font-size: 12px;
+      color: var(--text-dim);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    /* SECTION */
+    section {
+      padding: 4rem 2rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .section-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--green);
+      margin-bottom: 0.5rem;
+    }
+
+    .section-title {
+      font-size: clamp(1.4rem, 3vw, 2rem);
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+    }
+
+    .section-desc {
+      color: var(--text-dim);
+      font-size: 1rem;
+      max-width: 680px;
+      margin-bottom: 2.5rem;
+    }
+
+    /* DIVIDER */
+    .divider {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 0;
+    }
+
+    /* ANALOGIA TABLE */
+    .analogy-grid {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 0;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .analogy-header {
+      background: var(--bg2);
+      padding: 1rem 1.5rem;
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-dim);
+    }
+
+    .analogy-header.bio { color: var(--green); }
+    .analogy-header.ti { color: var(--blue); }
+    .analogy-header.mid { text-align: center; color: var(--text-dim); background: var(--bg3); }
+
+    .analogy-row {
+      display: contents;
+    }
+
+    .analogy-cell {
+      padding: 0.9rem 1.5rem;
+      font-size: 14px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .analogy-cell.bio { background: var(--bg); }
+    .analogy-cell.ti { background: var(--bg); }
+    .analogy-cell.arrow {
+      background: var(--bg3);
+      justify-content: center;
+      color: var(--text-dim);
+      font-size: 18px;
+      border-left: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+    }
+
+    .analogy-cell .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .dot-green { background: var(--green); }
+    .dot-blue { background: var(--blue); }
+
+    /* ATTACK FLOW */
+    .flow {
+      display: flex;
+      align-items: stretch;
+      gap: 0;
+      overflow-x: auto;
+      padding-bottom: 1rem;
+    }
+
+    .flow-step {
+      flex: 1;
+      min-width: 160px;
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.2rem;
+      position: relative;
+    }
+
+    .flow-step + .flow-step::before {
+      content: '→';
+      position: absolute;
+      left: -18px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--green);
+      font-size: 18px;
+      z-index: 1;
+    }
+
+    .flow + .flow { margin-top: 1rem; }
+
+    .flow-step .step-num {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-dim);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 0.4rem;
+    }
+
+    .flow-step .step-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 0.3rem;
+    }
+
+    .flow-step .step-bio {
+      font-size: 12px;
+      color: var(--green);
+      margin-bottom: 0.2rem;
+    }
+
+    .flow-step .step-ti {
+      font-size: 12px;
+      color: var(--blue);
+    }
+
+    .flow-wrapper {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .flow-label {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 0.4rem 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .flow-label::after {
+      content: '';
+      flex: 1;
+      border-top: 1px dashed var(--border);
+    }
+
+    .flow-label.bio-label { color: var(--green); }
+    .flow-label.ti-label { color: var(--blue); }
+
+    /* MYCOSES CARDS */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 1rem;
+    }
+
+    .card {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.4rem;
+      transition: border-color 0.2s, transform 0.2s;
+      cursor: default;
+    }
+
+    .card:hover {
+      border-color: var(--green);
+      transform: translateY(-2px);
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 1rem;
+    }
+
+    .card-title {
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .risk-badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 20px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      flex-shrink: 0;
+    }
+
+    .risk-critical { background: rgba(248,81,73,0.15); color: var(--red); border: 1px solid var(--red); }
+    .risk-high { background: rgba(210,153,34,0.15); color: var(--yellow); border: 1px solid var(--yellow); }
+    .risk-medium { background: rgba(88,166,255,0.15); color: var(--blue); border: 1px solid var(--blue); }
+    .risk-low { background: rgba(57,211,83,0.12); color: var(--green); border: 1px solid var(--green); }
+
+    .card-agent {
+      font-size: 12px;
+      color: var(--text-dim);
+      font-style: italic;
+      margin-bottom: 1rem;
+    }
+
+    .card-fields {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .card-field {
+      display: grid;
+      grid-template-columns: 130px 1fr;
+      gap: 0.5rem;
+      font-size: 13px;
+    }
+
+    .field-key {
+      color: var(--text-dim);
+      font-size: 12px;
+    }
+
+    .field-val {
+      color: var(--text);
+    }
+
+    .field-val.green { color: var(--green); }
+    .field-val.blue { color: var(--blue); }
+    .field-val.red { color: var(--red); }
+    .field-val.yellow { color: var(--yellow); }
+    .field-val.purple { color: var(--purple); }
+    .field-val.orange { color: var(--orange); }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 0.75rem;
+    }
+
+    .tag {
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 4px;
+      background: var(--bg3);
+      color: var(--text-dim);
+      border: 1px solid var(--border);
+    }
+
+    /* DEFESAS */
+    .defenses-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1rem;
+    }
+
+    .defense-card {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.2rem;
+    }
+
+    .defense-icon {
+      font-size: 2rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .defense-title {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 0.3rem;
+    }
+
+    .defense-bio {
+      font-size: 13px;
+      color: var(--green);
+      margin-bottom: 0.5rem;
+    }
+
+    .defense-ti {
+      font-size: 13px;
+      color: var(--blue);
+    }
+
+    .defense-desc {
+      font-size: 12px;
+      color: var(--text-dim);
+      margin-top: 0.5rem;
+      line-height: 1.5;
+    }
+
+    /* PREVENTION */
+    .prevention-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 1rem;
+    }
+
+    .prevention-item {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .prevention-item .p-icon { font-size: 1.6rem; }
+    .prevention-item .p-title { font-size: 14px; font-weight: 700; }
+    .prevention-item .p-bio { font-size: 13px; color: var(--green); }
+    .prevention-item .p-ti { font-size: 13px; color: var(--blue); }
+
+    /* CALLOUT */
+    .callout {
+      background: var(--green-glow);
+      border: 1px solid var(--green);
+      border-radius: 10px;
+      padding: 1.2rem 1.5rem;
+      margin-bottom: 2rem;
+      font-size: 14px;
+      line-height: 1.7;
+    }
+
+    .callout strong { color: var(--green); }
+
+    /* FOOTER */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 2rem;
+      text-align: center;
+      color: var(--text-dim);
+      font-size: 13px;
+    }
+
+    /* SCROLL BEHAVIOR */
+    html { scroll-behavior: smooth; }
+
+    /* RESPONSIVE */
+    @media (max-width: 700px) {
+      nav ul { display: none; }
+      .analogy-grid { grid-template-columns: 1fr 32px 1fr; }
+      .analogy-cell { padding: 0.75rem 0.75rem; font-size: 13px; }
+      .hero-stats { gap: 1.5rem; }
+      .flow { flex-direction: column; }
+      .flow-step + .flow-step::before { content: '↓'; left: 50%; top: -18px; transform: translateX(-50%); }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-brand">
+    Micoses Oportunísticas
+  </div>
+  <ul>
+    <li><a href="#analogia">A Analogia</a></li>
+    <li><a href="#ataque">Vetores de Ataque</a></li>
+    <li><a href="#catalogo">Catálogo</a></li>
+    <li><a href="#defesas">Defesas</a></li>
+    <li><a href="#prevencao">Prevenção</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-badge">
+    <span>&#x1F9EC;</span> Ciência da Computação &amp; Microbiologia
+  </div>
+  <h1>O Corpo Humano<br>Como Sistema Sob Ataque</h1>
+  <p>Fungos oportunistas exploram vulnerabilidades do hospedeiro exatamente como agentes maliciosos exploram falhas em sistemas computacionais. Esta é a análise técnica dessas ameaças.</p>
+  <div class="hero-stats">
+    <div class="stat-item">
+      <div class="num">10</div>
+      <div class="lbl">Micoses mapeadas</div>
+    </div>
+    <div class="stat-item">
+      <div class="num">5</div>
+      <div class="lbl">Camadas de defesa</div>
+    </div>
+    <div class="stat-item">
+      <div class="num">1:1</div>
+      <div class="lbl">Analogias Bio ↔ TI</div>
+    </div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- ANALOGIA -->
+<section id="analogia">
+  <div class="section-label">// 01 — A Analogia</div>
+  <h2 class="section-title">Biologia e Computação: a mesma lógica de ataque</h2>
+  <p class="section-desc">
+    Sistemas biológicos e computacionais compartilham um princípio fundamental: nenhum sistema é perfeitamente seguro. Quando as defesas enfraquecem, agentes oportunistas — sejam fungos ou malwares — encontram brechas para se estabelecer.
+  </p>
+
+  <div class="callout">
+    <strong>Oportunismo:</strong> Tanto em biologia quanto em segurança, um agente oportunista não ataca sistemas saudáveis e bem configurados. Ele espera — ou induz — o momento em que as defesas estão comprometidas para então agir.
+  </div>
+
+  <div class="analogy-grid">
+    <div class="analogy-header bio">Biologia</div>
+    <div class="analogy-header mid"></div>
+    <div class="analogy-header ti">Computação / Segurança</div>
+
+    <div class="analogy-cell bio"><span class="dot dot-green"></span>Sistema imunológico saudável</div>
+    <div class="analogy-cell arrow">↔</div>
+    <div class="analogy-cell ti"><span class="dot dot-blue"></span>Sistema atualizado e monitorado</div>
+
+    <div class="analogy-cell bio"><span class="dot dot-green"></span>Imunossupressão (HIV, quimioterapia)</div>
+    <div class="analogy-cell arrow">↔</div>
+    <div class="analogy-cell ti"><span class="dot dot-blue"></span>Sistema desatualizado / sem antivírus</div>
+
+    <div class="analogy-cell bio"><span class="dot dot-green"></span>Fungo oportunista</div>
+    <div class="analogy-cell arrow">↔</div>
+    <div class="analogy-cell ti"><span class="dot dot-blue"></span>Malware / exploit oportunista</div>
+
+    <div class="analogy-cell bio"><span class="dot dot-green"></span>Esporo no ambiente</div>
+    <div class="analogy-cell arrow">↔</div>
+    <div class="analogy-cell ti"><span class="dot dot-blue"></span>Payload em trânsito / phishing</div>
+
+    <div class="analogy-cell bio"><span class="dot dot-green"></span>Biofilme (colônia organizada)</div>
+    <div class="analogy-cell arrow">↔</div>
+    <div class="analogy-cell ti"><span class="dot dot-blue"></span>Persistência / rootkit</div>
+
+    <div class="analogy-cell bio"><span class="dot dot-green"></span>Disseminação hematogênica</div>
+    <div class="analogy-cell arrow">↔</div>
+    <div class="analogy-cell ti"><span class="dot dot-blue"></span>Movimento lateral na rede</div>
+
+    <div class="analogy-cell bio"><span class="dot dot-green"></span>Flora intestinal equilibrada</div>
+    <div class="analogy-cell arrow">↔</div>
+    <div class="analogy-cell ti"><span class="dot dot-blue"></span>Whitelist / processos autorizados</div>
+
+    <div class="analogy-cell bio"><span class="dot dot-green"></span>Diagnóstico laboratorial</div>
+    <div class="analogy-cell arrow">↔</div>
+    <div class="analogy-cell ti"><span class="dot dot-blue"></span>Detecção de ameaça / SIEM</div>
+
+    <div class="analogy-cell bio"><span class="dot dot-green"></span>Tratamento antifúngico</div>
+    <div class="analogy-cell arrow">↔</div>
+    <div class="analogy-cell ti"><span class="dot dot-blue"></span>Remediação / patch / rollback</div>
+
+    <div class="analogy-cell bio"><span class="dot dot-green"></span>Higiene e prevenção</div>
+    <div class="analogy-cell arrow">↔</div>
+    <div class="analogy-cell ti"><span class="dot dot-blue"></span>Boas práticas de segurança</div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- VETORES DE ATAQUE -->
+<section id="ataque">
+  <div class="section-label">// 02 — Vetores de Ataque</div>
+  <h2 class="section-title">Como o ataque se desenvolve</h2>
+  <p class="section-desc">
+    Um ataque oportunista — fúngico ou computacional — segue etapas estruturadas. O paralelismo entre as fases de uma infecção micótica e um ataque cibernético revela a mesma lógica subjacente.
+  </p>
+
+  <div class="flow-wrapper">
+    <div class="flow-label bio-label">Infecção fúngica</div>
+    <div class="flow">
+      <div class="flow-step">
+        <div class="step-num">01</div>
+        <div class="step-title">Exposição</div>
+        <div class="step-bio">Contato com esporos no ambiente (solo, ar, superfícies)</div>
+      </div>
+      <div class="flow-step">
+        <div class="step-num">02</div>
+        <div class="step-title">Brecha</div>
+        <div class="step-bio">Imunossupressão ou barreira física comprometida</div>
+      </div>
+      <div class="flow-step">
+        <div class="step-num">03</div>
+        <div class="step-title">Colonização</div>
+        <div class="step-bio">Fungo se instala no tecido-alvo e forma biofilme</div>
+      </div>
+      <div class="flow-step">
+        <div class="step-num">04</div>
+        <div class="step-title">Proliferação</div>
+        <div class="step-bio">Crescimento exponencial e invasão tecidual</div>
+      </div>
+      <div class="flow-step">
+        <div class="step-num">05</div>
+        <div class="step-title">Disseminação</div>
+        <div class="step-bio">Corrente sanguínea leva o agente a órgãos distantes</div>
+      </div>
+    </div>
+
+    <div class="flow-label ti-label">Ataque computacional</div>
+    <div class="flow">
+      <div class="flow-step">
+        <div class="step-num">01</div>
+        <div class="step-title">Reconhecimento</div>
+        <div class="step-ti">Varredura de portas, coleta de informações do alvo</div>
+      </div>
+      <div class="flow-step">
+        <div class="step-num">02</div>
+        <div class="step-title">Exploração</div>
+        <div class="step-ti">CVE conhecida em sistema desatualizado é explorada</div>
+      </div>
+      <div class="flow-step">
+        <div class="step-num">03</div>
+        <div class="step-title">Instalação</div>
+        <div class="step-ti">Backdoor ou agente persistente é implantado</div>
+      </div>
+      <div class="flow-step">
+        <div class="step-num">04</div>
+        <div class="step-title">Escalonamento</div>
+        <div class="step-ti">Escalada de privilégios, acesso a dados críticos</div>
+      </div>
+      <div class="flow-step">
+        <div class="step-num">05</div>
+        <div class="step-title">Movimento lateral</div>
+        <div class="step-ti">Propagação para outros hosts da rede interna</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- CATÁLOGO -->
+<section id="catalogo">
+  <div class="section-label">// 03 — Catálogo de Ameaças</div>
+  <h2 class="section-title">Perfis de ameaça: as principais micoses oportunistas</h2>
+  <p class="section-desc">
+    Cada micose oportunista possui um "perfil de ataque" único — agente, vetor de entrada, vulnerabilidade explorada e impacto. A análise abaixo traduz esses perfis para a linguagem de segurança da informação.
+  </p>
+
+  <div class="cards-grid">
+
+    <!-- CANDIDOSE -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">Candidose</div>
+        <div class="risk-badge risk-critical">Crítico</div>
+      </div>
+      <div class="card-agent">Candida albicans / Candida tropicalis</div>
+      <div class="card-fields">
+        <div class="card-field">
+          <span class="field-key">Tipo de ameaça</span>
+          <span class="field-val red">Insider threat</span>
+        </div>
+        <div class="card-field">
+          <span class="field-key">Vetor</span>
+          <span class="field-val">Microbiota endógena</span>
+        </div>
+        <div class="card-field">
+          <span class="field-key">Vulnerabilidade</span>
+          <span class="field-val yellow">Desequilíbrio da flora normal</span>
+        </div>
+        <div class="card-field">
+          <span class="field-key">Impacto</span>
+          <span class="field-val">Pele, mucosas, órgãos internos</span>
+        </div>
+        <div class="card-field">
+          <span class="field-key">Evasão</span>
+          <span class="field-val orange">Troca morfológica (levedura → hifa)</span>
+        </div>
+      </div>
+      <div class="tag-row">
+        <span class="tag">oportunista</span>
+        <span class="tag">endógeno</span>
+        <span class="tag">imunossuprimidos</span>
+        <span class="tag">dimórfico</span>
+      </div>
+    </div>
+
+    <!-- CRIPTOCOCOSE -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">Criptococose</div>
+        <div class="risk-badge risk-critical">Crítico</div>
+      </div>
+      <div class="card-agent">Cryptococcus neoformans / C. gattii</div>
+      <div class="card-fields">
+        <div class="card-field">
+          <span class="field-key">Tipo de ameaça</span>
+          <span class="field-val red">APT (Ameaça Persistente Avançada)</span>
+        </div>
+        <div class="card-field">
+          <span class="field-key">Vetor</span>
+          <span class="field-val">Inalação de esporos (excrementos de pombos)</span>
+        </div>
+        <div class="card-field">
+          <span class="field-key">Vulnerabilidade</span>
+          <span class="field-val yellow">CD4 &lt; 100 células/mm³</span>
+        </div>
+        <div class="card-field">
+          <span class="field-key">Impacto</span>
+          <span class="field-val red">SNC — meningite criptocócica</span>
+        </div>
+        <div class="card-field">
+          <span class="field-key">Evasão</span>
+          <span class="field-val orange">Cápsula polissacarídica antifagocítica</span>
+        </div>
+      </div>
+      <div class="tag-row">
+        <span class="tag">SNC</span>
+        <span class="tag">HIV</span>
+        <span class="tag">encapsulado</span>
+        <span class="tag">ambiental</span>
+      </div>
+    </div>
+
+    <!-- ASPERGILOSE -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">Aspergilose</div>
+        <div class="risk-badge risk-critical">Crítico</div>
+      </div>
+      <div class="card-agent">Aspergillus fumigatus / A. flavus</div>
+      <div class="card-fields">
+        <div class="card-field">
+          <span class="field-key">Tipo de ameaça</span>
+          <span class="field-val red">Exploit de serviço crítico</span>
+        </div>
+        <div class="card-field">
+          <span class="field-key">Vetor</span>
+          <span class="field-val">Inalação (esporos ubíquos no ar)</span>
+        </div>
+        <div class="card-field">
+          <span class="field-key">Vulnerabilidade</span>
+          <span class="field-val yellow">Neutropenia / transplante de medula</span>
+        </div>
+        <div class="card-field">
+          <span class="field-key">Impacto</span>
+          <span class="field-val red">Pulmões, seios paranasais, SNC</span>
+        </div>
+        <div class="card-field">
+          <span class="field-key">Evasão</span>
+          <span class="field-val orange">Inibição de fagocitose por beta-glucanas</span>
+        </div>
+      </div>
+      <div class="tag-row">
+        <span class="tag">angioinvasivo</span>
+        <span class="tag">neutropenia</span>
+        <span class="tag">aéreo</span>
+        <span class="tag">alta mortalidade</span>
+      </div>
+    </div>
+
+    <!-- HISTOPLASMOSE -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">Histoplasmose</div>
+        <div class="risk-badge risk-high">Alto</div>
+      </div>
+      <div class="card-agent">Histoplasma capsulatum</div>
+      <div class="card-fields">
+        <div class="card-field">
+          <span class="field-key">Tipo de ameaça</span>
+          <span class="field-val yellow">Drive-by download ambiental</span>
+        </div>
+        <div class="card-field">
+          <span class="field-key">Vetor</span>
+          <span class="field-val">Solo contaminado (fezes de morcegos/aves)</span>
+        </div>
+        <div class="card-field">
+          <span class="field-key">Vulnerabilidade</span>
+          <span class="field-val yellow">Imunodeficiência / AIDS</span>
+        </div>
+        <div class="card-field">
+          <span class="field-key">Impacto</span>
+          <span class="field-val">Pulmões, fígado, baço, medula óssea</span>
+        </div>
+        <div class="card-field">
+          <span class="field-key">Evasão</span>
+          <span class="field-val orange">Parasitismo intracelular (macrófagos)</span>
+        </div>
+      </div>
+      <div class="tag-row">
+        <span class="tag">dimórfico</span>
+        <span class="tag">endêmico</span>
+        <span class="tag">intracelular</span>
+        <span class="tag">disseminado</span>
+      </div>
+    </div>
+
+    <!-- FUSARIOSE -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">Fusariose</div>
+        <div class="risk-badge risk-critical">Crítico</div>
+      </div>
+      <div class="card-agent">Fusarium solani / F. oxysporum</div>
+      <div class="card-fields">
+        <div class="card-field">
+          <span class="field-key">Tipo de ameaça</span>
+          <span class="field-val red">Escalada de privilégios</span>
+        </div>
+        <div class="card-field">
+          <span class="field-key">Vetor</span>
+          <span class="field-val">Pele/unhas lesadas → disseminação</span>
+        </div>
+        <div class="card-field">
+          <span class="field-key">Vulnerabilidade</span>
+          <span class="field-val yellow">Neutropenia grave</span>
+        </div>
+        <div class="card-field">
+          <span class="field-key">Impacto</span>
+          <span class="field-val red">Pulmões, pele, corrente sanguínea</span>
+        </div>
+        <div class="card-field">
+          <span class="field-key">Evasão</span>
+          <span class="field-val orange">Alta resistência a antifúngicos</span>
+        </div>
+      </div>
+      <div class="tag-row">
+        <span class="tag">resistente</span>
+        <span class="tag">hematogênico</span>
+        <span class="tag">onco-hematologia</span>
+      </div>
+    </div>
+
+    <!-- CANDIDOSE (Acremoniose) -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">Acremoniose</div>
+        <div class="risk-badge risk-medium">Médio</div>
+      </div>
+      <div class="card-agent">Acremonium spp.</div>
+      <div class="card-fields">
+        <div class="card-field">
+          <span class="field-key">Tipo de ameaça</span>
+          <span class="field-val blue">Persistência silenciosa</span>
+        </div>
+        <div class="card-field">
+          <span class="field-key">Vetor</span>
+          <span class="field-val">Implantação traumática / solo</span>
+        </div>
+        <div class="card-field">
+          <span class="field-key">Vulnerabilidade</span>
+          <span class="field-val yellow">Imunocomprometimento local</span>
+        </div>
+        <div class="card-field">
+          <span class="field-key">Impacto</span>
+          <span class="field-val">Micetoma, olhos, pele</span>
+        </div>
+        <div class="card-field">
+          <span class="field-key">Evasão</span>
+          <span class="field-val orange">Progressão lenta, diagnóstico tardio</span>
+        </div>
+      </div>
+      <div class="tag-row">
+        <span class="tag">micetoma</span>
+        <span class="tag">subcutâneo</span>
+        <span class="tag">trauma</span>
+      </div>
+    </div>
+
+    <!-- ALTERNARIOSE -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">Alternariose</div>
+        <div class="risk-badge risk-medium">Médio</div>
+      </div>
+      <div class="card-agent">Alternaria spp.</div>
+      <div class="card-fields">
+        <div class="card-field">
+          <span class="field-key">Tipo de ameaça</span>
+          <span class="field-val blue">Engenharia social ambiental</span>
+        </div>
+        <div class="card-field">
+          <span class="field-key">Vetor</span>
+          <span class="field-val">Plantas, solo, alimentos contaminados</span>
+        </div>
+        <div class="card-field">
+          <span class="field-key">Vulnerabilidade</span>
+          <span class="field-val yellow">Transplantados, corticoterapia</span>
+        </div>
+        <div class="card-field">
+          <span class="field-key">Impacto</span>
+          <span class="field-val">Pele, subcutâneo, cavidades</span>
+        </div>
+        <div class="card-field">
+          <span class="field-key">Evasão</span>
+          <span class="field-val orange">Melanina na parede celular</span>
+        </div>
+      </div>
+      <div class="tag-row">
+        <span class="tag">feohifomicose</span>
+        <span class="tag">melânico</span>
+        <span class="tag">ambiental</span>
+      </div>
+    </div>
+
+    <!-- CURVALARIOSE -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">Curvalariose</div>
+        <div class="risk-badge risk-medium">Médio</div>
+      </div>
+      <div class="card-agent">Curvularia spp.</div>
+      <div class="card-fields">
+        <div class="card-field">
+          <span class="field-key">Tipo de ameaça</span>
+          <span class="field-val blue">Zero-day em ponto cego</span>
+        </div>
+        <div class="card-field">
+          <span class="field-key">Vetor</span>
+          <span class="field-val">Solo / trauma ocular / inalação</span>
+        </div>
+        <div class="card-field">
+          <span class="field-key">Vulnerabilidade</span>
+          <span class="field-val yellow">Imunocomprometimento geral</span>
+        </div>
+        <div class="card-field">
+          <span class="field-key">Impacto</span>
+          <span class="field-val">Olhos (ceratite), pulmões, seios</span>
+        </div>
+        <div class="card-field">
+          <span class="field-key">Evasão</span>
+          <span class="field-val orange">Pigmentação melânica protetora</span>
+        </div>
+      </div>
+      <div class="tag-row">
+        <span class="tag">feohifomicose</span>
+        <span class="tag">ocular</span>
+        <span class="tag">solo</span>
+      </div>
+    </div>
+
+    <!-- TALAROMICOSE -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">Talaromicose</div>
+        <div class="risk-badge risk-high">Alto</div>
+      </div>
+      <div class="card-agent">Talaromyces marneffei</div>
+      <div class="card-fields">
+        <div class="card-field">
+          <span class="field-key">Tipo de ameaça</span>
+          <span class="field-val yellow">Ataque direcionado (targeted)</span>
+        </div>
+        <div class="card-field">
+          <span class="field-key">Vetor</span>
+          <span class="field-val">Solo endêmico do Sudeste Asiático</span>
+        </div>
+        <div class="card-field">
+          <span class="field-key">Vulnerabilidade</span>
+          <span class="field-val yellow">AIDS avançada (CD4 &lt; 50)</span>
+        </div>
+        <div class="card-field">
+          <span class="field-key">Impacto</span>
+          <span class="field-val red">Disseminação sistêmica generalizada</span>
+        </div>
+        <div class="card-field">
+          <span class="field-key">Evasão</span>
+          <span class="field-val orange">Parasita macrófagos (como HIV)</span>
+        </div>
+      </div>
+      <div class="tag-row">
+        <span class="tag">dimórfico</span>
+        <span class="tag">endêmico</span>
+        <span class="tag">AIDS</span>
+        <span class="tag">intracelular</span>
+      </div>
+    </div>
+
+    <!-- RHODOTORULOSE -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">Rhodotorulose</div>
+        <div class="risk-badge risk-high">Alto</div>
+      </div>
+      <div class="card-agent">Rhodotorula spp.</div>
+      <div class="card-fields">
+        <div class="card-field">
+          <span class="field-key">Tipo de ameaça</span>
+          <span class="field-val yellow">Ataque via supply chain médica</span>
+        </div>
+        <div class="card-field">
+          <span class="field-key">Vetor</span>
+          <span class="field-val">Catéteres, dispositivos implantados</span>
+        </div>
+        <div class="card-field">
+          <span class="field-key">Vulnerabilidade</span>
+          <span class="field-val yellow">Acesso venoso central / UTI</span>
+        </div>
+        <div class="card-field">
+          <span class="field-key">Impacto</span>
+          <span class="field-val">Fungemia, endocardite, meningite</span>
+        </div>
+        <div class="card-field">
+          <span class="field-key">Evasão</span>
+          <span class="field-val orange">Biofilme em dispositivos (resistência)</span>
+        </div>
+      </div>
+      <div class="tag-row">
+        <span class="tag">catéter</span>
+        <span class="tag">nosocomial</span>
+        <span class="tag">biofilme</span>
+        <span class="tag">emergente</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- DEFESAS -->
+<section id="defesas">
+  <div class="section-label">// 04 — Defesas do Sistema</div>
+  <h2 class="section-title">Mecanismos de proteção: do corpo ao datacenter</h2>
+  <p class="section-desc">
+    O corpo humano implementa múltiplas camadas de defesa contra fungos oportunistas. Cada camada tem um equivalente direto na arquitetura de segurança computacional.
+  </p>
+
+  <div class="defenses-grid">
+    <div class="defense-card">
+      <div class="defense-icon">&#x1F9B7;</div>
+      <div class="defense-title">Cerume &amp; Pele Ácida</div>
+      <div class="defense-bio">Bio: cerume antifúngico no ouvido; pH ácido da pele inibe crescimento fúngico</div>
+      <div class="defense-ti">TI: Firewall de borda / WAF — bloqueia agentes hostis antes da entrada</div>
+      <div class="defense-desc">Primeira linha de defesa. Previne a colonização antes mesmo de qualquer tentativa de penetração.</div>
+    </div>
+
+    <div class="defense-card">
+      <div class="defense-icon">&#x1FAC1;</div>
+      <div class="defense-title">Muco &amp; Cílios</div>
+      <div class="defense-bio">Bio: muco captura esporos; cílios os expelem do trato respiratório</div>
+      <div class="defense-ti">TI: IDS/IPS — detecta e bloqueia tráfego malicioso em trânsito</div>
+      <div class="defense-desc">Filtragem ativa no ponto de entrada. Impede que agentes inalados cheguem aos tecidos profundos.</div>
+    </div>
+
+    <div class="defense-card">
+      <div class="defense-icon">&#x1F9EC;</div>
+      <div class="defense-title">Flora Microbiana Normal</div>
+      <div class="defense-bio">Bio: bactérias comensais competem com fungos por espaço e nutrientes</div>
+      <div class="defense-ti">TI: Whitelist de processos — processos legítimos ocupam recursos, deixando menos espaço para malware</div>
+      <div class="defense-desc">Segurança por competição de recursos. A disrupção desse equilíbrio (antibióticos / permissões excessivas) abre caminho para oportunistas.</div>
+    </div>
+
+    <div class="defense-card">
+      <div class="defense-icon">&#x1F9B1;</div>
+      <div class="defense-title">Neutrófilos &amp; Macrófagos</div>
+      <div class="defense-bio">Bio: células fagocíticas destroem fungos que transpõem as barreiras físicas</div>
+      <div class="defense-ti">TI: EDR / Antivírus — detecta e elimina ameaças que passaram pelo perímetro</div>
+      <div class="defense-desc">Resposta ativa em tempo real. Fundamental em imunossuprimidos — equivale a sistemas sem solução de endpoint.</div>
+    </div>
+
+    <div class="defense-card">
+      <div class="defense-icon">&#x1F9EA;</div>
+      <div class="defense-title">Temperatura Corporal</div>
+      <div class="defense-bio">Bio: febre inibe o crescimento de fungos que se adaptaram à temperatura ambiente (37°C é hostil para muitos)</div>
+      <div class="defense-ti">TI: Honeypot / sandboxing — ambiente controlado que não favorece a execução do payload</div>
+      <div class="defense-desc">Defesa por condições adversas ao agente. Alguns fungos dimórficos driblam isso com adaptação morfológica — como malware que detecta ambientes virtualizados.</div>
+    </div>
+
+    <div class="defense-card">
+      <div class="defense-icon">&#x1F489;</div>
+      <div class="defense-title">Rins &amp; Fígado</div>
+      <div class="defense-bio">Bio: filtram toxinas e metabólitos fúngicos; mantêm homeostase interna</div>
+      <div class="defense-ti">TI: SIEM / Log management — registra e filtra eventos anômalos, mantém auditoria</div>
+      <div class="defense-desc">Limpeza e monitoramento contínuo. A falha desses órgãos (ou do SIEM) significa que ameaças passam sem detecção.</div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- PREVENÇÃO -->
+<section id="prevencao">
+  <div class="section-label">// 05 — Prevenção</div>
+  <h2 class="section-title">A prevenção é sempre mais barata que a remediação</h2>
+  <p class="section-desc">
+    Em segurança da informação, o princípio de "shift left" diz que corrigir problemas cedo custa menos do que tratar incidentes. Em microbiologia, a mesma lógica se aplica: prevenir uma micose é infinitamente mais simples do que tratar uma infecção disseminada.
+  </p>
+
+  <div class="prevention-grid">
+    <div class="prevention-item">
+      <div class="p-icon">&#x1F9FC;</div>
+      <div class="p-title">Higiene das mãos e superfícies</div>
+      <div class="p-bio">Bio: remove esporos e interrompe a cadeia de contaminação cruzada</div>
+      <div class="p-ti">TI: Sanitização de inputs — valida e limpa dados antes de processá-los</div>
+    </div>
+    <div class="prevention-item">
+      <div class="p-icon">&#x1F4F1;</div>
+      <div class="p-title">Higiene de dispositivos</div>
+      <div class="p-bio">Bio: celulares são reservatórios de biofilmes fúngicos e bacterianos</div>
+      <div class="p-ti">TI: Patch management — dispositivos desatualizados são vetores de ataque</div>
+    </div>
+    <div class="prevention-item">
+      <div class="p-icon">&#x1F4AA;</div>
+      <div class="p-title">Sistema imune forte</div>
+      <div class="p-bio">Bio: alimentação, sono e exercício mantêm a imunidade competente</div>
+      <div class="p-ti">TI: Hardening do sistema — configurações seguras reduzem a superfície de ataque</div>
+    </div>
+    <div class="prevention-item">
+      <div class="p-icon">&#x1F50D;</div>
+      <div class="p-title">Diagnóstico precoce</div>
+      <div class="p-bio">Bio: identificação rápida do agente evita disseminação sistêmica</div>
+      <div class="p-ti">TI: Monitoramento contínuo — detecção precoce limita o raio de ação do atacante</div>
+    </div>
+    <div class="prevention-item">
+      <div class="p-icon">&#x1F6AB;</div>
+      <div class="p-title">Evitar ambientes de risco</div>
+      <div class="p-bio">Bio: obras, cavernas, solos ricos em esporos são áreas de alto risco</div>
+      <div class="p-ti">TI: Princípio do menor privilégio — não expor serviços desnecessariamente</div>
+    </div>
+    <div class="prevention-item">
+      <div class="p-icon">&#x1F4CB;</div>
+      <div class="p-title">Profilaxia em grupos de risco</div>
+      <div class="p-bio">Bio: antifúngicos profiláticos para transplantados e pacientes HIV+</div>
+      <div class="p-ti">TI: MFA e controles extras para acessos privilegiados (contas admin)</div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<footer>
+  <p>Trabalho de Conclusão — Micoses Oportunísticas &nbsp;&middot;&nbsp; Ciência da Computação</p>
+  <p style="margin-top: 0.5rem; font-size: 12px; color: #484f58;">
+    Comparativo entre sistemas biológicos e computacionais sob perspectiva de segurança
+  </p>
+</footer>
+
+</body>
+</html>
